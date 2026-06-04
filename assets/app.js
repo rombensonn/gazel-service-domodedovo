@@ -10,19 +10,54 @@
     const nav = document.querySelector('[data-site-nav]');
 
     if (menuButton && nav) {
-        menuButton.addEventListener('click', () => {
-            const isOpen = nav.classList.toggle('is-open');
+        const setMenuOpen = (isOpen) => {
+            nav.classList.toggle('is-open', isOpen);
             document.body.classList.toggle('menu-open', isOpen);
             menuButton.setAttribute('aria-expanded', String(isOpen));
+        };
+
+        const closeMenu = () => {
+            setMenuOpen(false);
+        };
+
+        menuButton.addEventListener('click', () => {
+            setMenuOpen(!nav.classList.contains('is-open'));
         });
 
         nav.addEventListener('click', (event) => {
             if (event.target.closest('a')) {
-                nav.classList.remove('is-open');
-                document.body.classList.remove('menu-open');
-                menuButton.setAttribute('aria-expanded', 'false');
+                closeMenu();
             }
         });
+
+        document.addEventListener('click', (event) => {
+            if (!nav.classList.contains('is-open')) {
+                return;
+            }
+
+            if (!nav.contains(event.target) && !menuButton.contains(event.target)) {
+                closeMenu();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeMenu();
+            }
+        });
+
+        const desktopNav = window.matchMedia('(min-width: 820px)');
+        const closeOnDesktop = (event) => {
+            if (event.matches) {
+                closeMenu();
+            }
+        };
+
+        if (typeof desktopNav.addEventListener === 'function') {
+            desktopNav.addEventListener('change', closeOnDesktop);
+        } else if (typeof desktopNav.addListener === 'function') {
+            desktopNav.addListener(closeOnDesktop);
+        }
     }
 
     const symptomRoot = document.querySelector('[data-symptoms]');
