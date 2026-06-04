@@ -60,7 +60,7 @@
                 const message = existing || document.createElement('div');
                 message.className = 'form-success';
                 message.setAttribute('role', 'status');
-                message.textContent = 'На GitHub Pages форма открыта как демо. Для записи позвоните мастеру по номеру +7 (964) 781-59-79.';
+                message.textContent = 'Форма временно не отправляет заявки. Для записи позвоните мастеру по номеру +7 (964) 781-59-79.';
 
                 if (!existing) {
                     form.insertBefore(message, form.firstElementChild);
