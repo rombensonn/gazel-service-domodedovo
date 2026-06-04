@@ -10,15 +10,30 @@
     const nav = document.querySelector('[data-site-nav]');
 
     if (menuButton && nav) {
+        const unlockPageScroll = () => {
+            document.documentElement.style.overflow = '';
+            document.body.style.overflow = '';
+            document.body.style.position = '';
+            document.body.style.height = '';
+            document.body.style.touchAction = '';
+        };
+
         const setMenuOpen = (isOpen) => {
             nav.classList.toggle('is-open', isOpen);
             document.body.classList.toggle('menu-open', isOpen);
             menuButton.setAttribute('aria-expanded', String(isOpen));
+
+            if (!isOpen) {
+                unlockPageScroll();
+            }
         };
 
         const closeMenu = () => {
             setMenuOpen(false);
         };
+
+        unlockPageScroll();
+        closeMenu();
 
         menuButton.addEventListener('click', () => {
             setMenuOpen(!nav.classList.contains('is-open'));
@@ -58,6 +73,9 @@
         } else if (typeof desktopNav.addListener === 'function') {
             desktopNav.addListener(closeOnDesktop);
         }
+
+        window.addEventListener('pageshow', closeMenu);
+        window.addEventListener('orientationchange', closeMenu);
     }
 
     const symptomRoot = document.querySelector('[data-symptoms]');
